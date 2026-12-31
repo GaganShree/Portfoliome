@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='honey'] {
+  --accent: 229 176 110;     /* Soft Honey */
+  --accent-2: 143 181 150;   /* Calm Sage */
+}
+
+[data-theme='sage'] {
+  --accent: 143 181 150;     /* Calm Sage */
+  --accent-2: 229 176 110;   /* Soft Honey */
+}
+
+[data-theme='terracotta'] {
+  --accent: 217 124 107;     /* Warm Terracotta */
+  --accent-2: 229 176 110;   /* Soft Honey */
+}
+
+@layer base {
+  html {
+    background-color: #191614;
+    color: #f3ece1;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.25);
+    color: #f9f5ee;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Soft custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #191614;
+}
+::-webkit-scrollbar-thumb {
+  background: #362f29;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent) / 0.6);
+}
